@@ -1,0 +1,110 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Radial605.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial605.charging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.short_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.coprime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.circles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.trim_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.trim_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.primitive_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.primitive_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.mu_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.mu_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.plane_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.space_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.star_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.star_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.star_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.radial_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.disk_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.trim_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.disk_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.ball_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle605.ball_degree_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.erdos605 :
+  ∃ f,
+    Filter.Tendsto f Filter.atTop Filter.atTop ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop, ∃ P, P.card = n ∧ Radial605.onS P ∧ f n * ↑n ≤ GreatCircles.pairs P
+'GreatCircles.erdos605' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.simultaneous :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ P,
+      P.card = n ∧
+        Radial605.onS P ∧
+          (∀ x ∈ P, (GreatCircles.gamma - GreatCircles.err n) * ↑n ^ (1 / 3) ≤ ↑(GreatCircles.neighbours P x).card) ∧
+            (GreatCircles.gamma - GreatCircles.err n) / 2 * ↑n ^ (4 / 3) ≤ GreatCircles.pairs P
+'GreatCircles.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.vanishing : Filter.Tendsto GreatCircles.err Filter.atTop (nhds 0)
+'GreatCircles.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.distance_iff {x y : Radial605.Point} (a : Radial605.dot x x = 1) (b : Radial605.dot y y = 1) :
+  x ≠ y ∧ GreatCircles.distance x y = √2 ↔ Radial605.dot x y = 0
+'GreatCircles.distance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.neighbour_count {P : Finset Radial605.Point} (p : Radial605.onS P) {x : Radial605.Point} (hx : x ∈ P) :
+  ↑(GreatCircles.neighbours P x).card = Radial605.deg Radial605.wt P x
+'GreatCircles.neighbour_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.ball_degree_n :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ P,
+      P.card = n ∧
+        Radial605.onS P ∧
+          ∀ x ∈ P,
+            4 / 3 * Circle605.coeffBall * ↑n ^ (1 / 3) -
+                |Circle605.actualDisk.loss| * ↑n ^ (1 / 4) * Real.log ↑n ^ (3 / 4) ≤
+              Radial605.deg Radial605.wt P x
+'Circle605.ball_degree_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.cb_id : 4 / 3 * Circle605.coeffBall = 6 / Real.pi / Circle605.alpha ^ (1 / 3)
+'Circle605.cb_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.disk_discrepancy (u : Circle605.V) (pu : Circle605.prim u) (r : ℝ) (pr : Circle605.L (Circle605.pick u) ≤ r) :
+  |↑(Circle605.locus (fun x => 1) r u).card - Real.pi / Circle605.L u * r ^ 2| ≤ 8 * r / Circle605.L (Circle605.pick u)
+'Circle605.disk_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.ball_discrepancy (R : ℝ) (p : 1 ≤ R) :
+  |↑(Circle605.locus (fun x => 1) R 0).card - 4 * Real.pi / 3 * R ^ 3| ≤ (22 + Real.pi) * R ^ 2
+'Circle605.ball_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.attain {a : ℝ} (h : Circle605.Disks a) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ P,
+      P.card = n ∧
+        Radial605.onS P ∧
+          ∀ x ∈ P,
+            6 / Real.pi * Circle605.rad a n - h.loss * (Circle605.rad a n * Real.log (Circle605.rad a n)) ^ (3 / 4) ≤
+              Radial605.deg Radial605.wt P x
+'Circle605.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.rayinj {a b : Circle605.V} (pa : Circle605.prim a) (pb : Circle605.prim b)
+  (e : Circle605.ray a = Circle605.ray b) : a = b
+'Circle605.rayinj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.four_section (a b i j : ℤ) (hb : 0 < b) (bez : a * i + b * j = 1) :
+  Circle605.sectionAt (Circle605.normals (Circle605.L (a, b, 0))) (a, b, 0) =
+    {(0, 0, 1), (0, 0, -1), (-b, a, 0), (b, -a, 0)}
+'Circle605.four_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.four_degree (a b i j : ℤ) (hb : 0 < b) (bez : a * i + b * j = 1) :
+  Circle605.ray (a, b, 0) ∈ Circle605.dirs (Circle605.normals (Circle605.L (a, b, 0))) ∧
+    Radial605.deg Radial605.wt (Circle605.dirs (Circle605.normals (Circle605.L (a, b, 0)))) (Circle605.ray (a, b, 0)) =
+      4
+'Circle605.four_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.four_even (m : ℤ) (hm : 2 ≤ m) (ev : Even m) :
+  Circle605.prim (m ^ 2 - 1, 2 * m, 0) ∧
+    Circle605.L (m ^ 2 - 1, 2 * m, 0) = ↑m ^ 2 + 1 ∧
+      Circle605.ray (m ^ 2 - 1, 2 * m, 0) ∈ Circle605.dirs (Circle605.normals (↑m ^ 2 + 1)) ∧
+        Radial605.deg Radial605.wt (Circle605.dirs (Circle605.normals (↑m ^ 2 + 1)))
+            (Circle605.ray (m ^ 2 - 1, 2 * m, 0)) =
+          4
+'Circle605.four_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle605.four_unbounded (B : ℝ) :
+  ∃ R > B,
+    ∃ x ∈ Circle605.dirs (Circle605.normals R), Radial605.deg Radial605.wt (Circle605.dirs (Circle605.normals R)) x = 4
+'Circle605.four_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreatCircles.degree_four (B : ℝ) :
+  ∃ R > B,
+    Radial605.onS (Circle605.dirs (Circle605.normals R)) ∧
+      ∃ x ∈ Circle605.dirs (Circle605.normals R),
+        (GreatCircles.neighbours (Circle605.dirs (Circle605.normals R)) x).card = 4
+'GreatCircles.degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean kernel replay passed
+Nanoda replay passed
+7097b21cdec19eac706e5b5bda8293af1230d159d1387a832d6e90d20eba71a8  audits/Checks.ndjson
